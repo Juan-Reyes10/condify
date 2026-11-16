@@ -1,0 +1,7 @@
+{
+  "name": "condify",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
