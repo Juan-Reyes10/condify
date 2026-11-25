@@ -1,0 +1,19 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Cuotas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card appGestos (deslizar)="cambiarMes($event)" (largaPulsacion)="opciones()">
+    <ion-card-header>
+      <ion-card-subtitle>Cuota de {{ cuota.mes }}</ion-card-subtitle>
+      <ion-card-title>RD$ {{ cuota.monto | number: '1.2-2' }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-badge [color]="cuota.estado === 'Pagada' ? 'success' : 'warning'">{{ cuota.estado }}</ion-badge>
+      <p>Vence el {{ cuota.vence }}</p>
+      <p><small>Desliza para cambiar de mes · mantén presionado para ver opciones</small></p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

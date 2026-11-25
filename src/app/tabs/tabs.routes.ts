@@ -8,27 +8,24 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'inicio',
+        loadComponent: () => import('../features/inicio/inicio/inicio.page').then((m) => m.InicioPage),
       },
       {
-        path: 'tab2',
-        loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'avisos',
+        loadComponent: () => import('../features/avisos/avisos/avisos.page').then((m) => m.AvisosPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'cuotas',
+        loadComponent: () => import('../features/cuotas/cuotas/cuotas.page').then((m) => m.CuotasPage),
       },
       {
-        path: '',
-        redirectTo: '/tabs/tab1',
-        pathMatch: 'full',
+        path: 'perfil',
+        loadComponent: () => import('../features/perfil/perfil/perfil.page').then((m) => m.PerfilPage),
       },
+      { path: '', redirectTo: '/tabs/inicio', pathMatch: 'full' },
     ],
   },
-  {
-    path: '',
-    redirectTo: '/tabs/tab1',
-    pathMatch: 'full',
-  },
+  { path: '', redirectTo: '/tabs/inicio', pathMatch: 'full' },
 ];
+

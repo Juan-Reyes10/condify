@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Avisos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    @for (a of avisos(); track a.id) {
+      <ion-item-sliding #slider>
+        <ion-item>
+          <ion-label>
+            <h2>{{ a.titulo }}</h2>
+            <p>{{ a.detalle }}</p>
+          </ion-label>
+          <ion-note slot="end">{{ a.fecha }}</ion-note>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="medium" (click)="archivar(a, slider)">Archivar</ion-item-option>
+          <ion-item-option color="danger" (click)="eliminar(a, slider)">Eliminar</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    } @empty {
+      <ion-item lines="none">
+        <ion-label class="ion-text-center">
+          <p>No hay avisos.</p>
+          <ion-button fill="outline" (click)="restaurar()">Restaurar avisos</ion-button>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>
