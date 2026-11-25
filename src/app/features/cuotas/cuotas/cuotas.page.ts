@@ -3,18 +3,31 @@ import { Component, inject } from '@angular/core';
 import {
   ActionSheetController,
   IonBadge,
+  IonButtons,
   IonCard,
   IonCardContent,
   IonCardHeader,
   IonCardSubtitle,
   IonCardTitle,
   IonContent,
+  IonFab,
+  IonFabButton,
   IonHeader,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonListHeader,
+  IonMenuButton,
+  IonNote,
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { checkmarkCircle, shareSocial } from 'ionicons/icons';
 
 import { GestosDirective, type Direccion } from '../../../shared/gestos.directive';
+import { PinchZoomDirective } from '../../../shared/pinch-zoom.directive';
 
 interface Cuota {
   mes: string;
@@ -30,14 +43,25 @@ interface Cuota {
   imports: [
     DecimalPipe,
     GestosDirective,
+    PinchZoomDirective,
     IonBadge,
+    IonButtons,
     IonCard,
     IonCardContent,
     IonCardHeader,
     IonCardSubtitle,
     IonCardTitle,
     IonContent,
+    IonFab,
+    IonFabButton,
     IonHeader,
+    IonIcon,
+    IonItem,
+    IonLabel,
+    IonList,
+    IonListHeader,
+    IonMenuButton,
+    IonNote,
     IonTitle,
     IonToolbar,
   ],
@@ -53,8 +77,16 @@ export class CuotasPage {
   ];
   indice = this.cuotas.length - 1;
 
+  constructor() {
+    addIcons({ checkmarkCircle, shareSocial });
+  }
+
   get cuota(): Cuota {
     return this.cuotas[this.indice];
+  }
+
+  seleccionar(i: number): void {
+    this.indice = i;
   }
 
   cambiarMes(direccion: Direccion): void {

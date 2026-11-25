@@ -1,5 +1,8 @@
 <ion-header>
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
     <ion-title>Cuotas</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -16,4 +19,40 @@
       <p><small>Desliza para cambiar de mes · mantén presionado para ver opciones</small></p>
     </ion-card-content>
   </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Último comprobante</ion-card-subtitle>
+    </ion-card-header>
+    <div class="zoom-contenedor">
+      <img appPinchZoom src="assets/img/comprobante.jpg" alt="Comprobante de pago del residencial" />
+    </div>
+    <ion-card-content>
+      <small>Pellizca con dos dedos para acercar · doble toque para restaurar</small>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Historial de cuotas</ion-label>
+    </ion-list-header>
+    @for (c of cuotas; track c.mes; let i = $index) {
+      <ion-item button (click)="seleccionar(i)">
+        <ion-label>
+          <h3>{{ c.mes }}</h3>
+          <p>{{ c.estado }} · vence {{ c.vence }}</p>
+        </ion-label>
+        <ion-note slot="end">RD$ {{ c.monto | number: '1.2-2' }}</ion-note>
+        @if (i === indice) {
+          <ion-icon slot="end" name="checkmark-circle" color="primary"></ion-icon>
+        }
+      </ion-item>
+    }
+  </ion-list>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="primary" (click)="opciones()">
+      <ion-icon name="share-social"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

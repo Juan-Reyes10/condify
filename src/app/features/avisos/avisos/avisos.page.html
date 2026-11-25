@@ -1,10 +1,22 @@
 <ion-header>
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
     <ion-title>Avisos</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle"
+      pullingText="Desliza para recargar"
+      refreshingSpinner="crescent"
+      refreshingText="Cargando avisos..."
+    ></ion-refresher-content>
+  </ion-refresher>
+
   <ion-list>
     @for (a of avisos(); track a.id) {
       <ion-item-sliding #slider>
@@ -30,4 +42,10 @@
       </ion-item>
     }
   </ion-list>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="primary" (click)="nuevoAviso()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

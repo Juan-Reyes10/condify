@@ -1,3 +1,32 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-split-pane contentId="main-content" when="lg">
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Condify</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <div class="menu-encabezado">
+          <div class="menu-logo">C</div>
+          <h2>Residencial Allegro I</h2>
+          <p>Jardín 10 · Edif. 8 · Apto. 3-2</p>
+        </div>
+
+        <ion-list lines="none">
+          @for (op of opciones; track op.ruta) {
+            <ion-menu-toggle [autoHide]="false">
+              <ion-item button [routerLink]="op.ruta" routerLinkActive="activo" detail="false">
+                <ion-icon slot="start" [name]="op.icono"></ion-icon>
+                <ion-label>{{ op.titulo }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
 </ion-app>
